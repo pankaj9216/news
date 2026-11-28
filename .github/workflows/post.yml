@@ -2,25 +2,29 @@ name: telegram-post
 
 on:
   schedule:
-    - cron: "30 2 * * *"
-    - cron: "30 4 * * *"
-    - cron: "30 6 * * *"
-    - cron: "30 8 * * *"
-    - cron: "30 10 * * *"
-    - cron: "30 12 * * *"
+    - cron: "30 2 * * *"    # 8:00 AM IST
+    - cron: "30 4 * * *"    # 10:00 AM IST
+    - cron: "30 6 * * *"    # 12:00 PM IST
+    - cron: "30 8 * * *"    # 2:00 PM IST
+    - cron: "30 10 * * *"   # 4:00 PM IST
+    - cron: "30 12 * * *"   # 6:00 PM IST
   workflow_dispatch:
 
 jobs:
   post:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: pip install requests
-      - run: python post.py
+          python-version: "3.11"
+
+      - name: Send Telegram post
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           SCHEDULE: ${{ github.event.schedule }}
+        run: python post.py
